@@ -38,7 +38,7 @@ export const updateUserZodSchema = z.object({
         })
         .optional(),
     role: z
-        // .enum(["ADMIN", "GUIDE", "USER", "SUPER_ADMIN"])
+        // .enum(["ADMIN", "GUIDE", "USER",])
         .enum(Object.values(Role) as [string])
         .optional(),
     isActive: z

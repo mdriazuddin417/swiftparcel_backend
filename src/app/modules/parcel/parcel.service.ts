@@ -20,11 +20,20 @@ const createParcel = async (payload: Partial<IParcel>, userId: string) => {
     return newParcel;
 };
 
-const getUserParcels = async (userId: string) => {
-    const parcels = await Parcel.find({ sender: userId });
-    return parcels;
-};
+const getUserParcels = async (sender: string, receiverEmail: string) => {
 
+    let query;
+    if(sender){
+        query = {sender:sender}
+    }
+
+    if(receiverEmail){
+        query = { "receiver.email": receiverEmail }
+    }
+
+    const parcels = await Parcel.find(query as Record<string, string>).populate("sender", "name email phone");
+    return parcels;
+}
 const getParcelById = async (parcelId: string) => {
     const parcel = await Parcel.findById(parcelId);
     if (!parcel) {

@@ -11,10 +11,10 @@ const router = Router()
 
 
 
-router.post("/", checkAuth(Role.ADMIN, Role.SUPER_ADMIN), validateRequest(createDeliveryPersonZodSchema), DeliveryPersonControllers.createDeliveryPerson)
-router.get("/", checkAuth(Role.ADMIN, Role.SUPER_ADMIN), DeliveryPersonControllers.getAllDeliveryPerson)
-router.get("/:id", checkAuth(Role.ADMIN, Role.SUPER_ADMIN), DeliveryPersonControllers.getSingleDeliveryPerson)
-router.delete("/:id", checkAuth(Role.ADMIN, Role.SUPER_ADMIN), DeliveryPersonControllers.deleteDeliveryPerson)
-router.patch("/:id", validateRequest(updateDeliveryPersonZodSchema), checkAuth(Role.ADMIN, Role.SUPER_ADMIN), DeliveryPersonControllers.updateDeliveryPerson)
+router.post("/", checkAuth(Role.ADMIN), validateRequest(createDeliveryPersonZodSchema), DeliveryPersonControllers.createDeliveryPerson)
+router.get("/", checkAuth(Role.ADMIN), DeliveryPersonControllers.getAllDeliveryPerson)
+router.get("/:id", checkAuth(Role.ADMIN), DeliveryPersonControllers.getSingleDeliveryPerson)
+router.delete("/:id", checkAuth(Role.ADMIN), DeliveryPersonControllers.deleteDeliveryPerson)
+router.patch("/:id", validateRequest(updateDeliveryPersonZodSchema), checkAuth(Role.ADMIN), DeliveryPersonControllers.updateDeliveryPerson)
 
 export const DeliveryPersonRoutes = router

@@ -4,7 +4,6 @@ import { JwtPayload } from "jsonwebtoken";
 import { envVars } from "../../config/env";
 import AppError from "../../errorHelpers/AppError";
 import { QueryBuilder } from "../../utils/QueryBuilder";
-import { userSearchableFields } from "./user.constant";
 import { IAuthProvider, IUser, Role } from "./user.interface";
 import { User } from "./user.model";
 
@@ -49,7 +48,7 @@ const updateUser = async (userId: string, payload: Partial<IUser>, decodedToken:
         throw new AppError(httpStatus.NOT_FOUND, "User Not Found")
     }
 
-    if (decodedToken.role === Role.ADMIN && ifUserExist.role === Role.SUPER_ADMIN) {
+    if (decodedToken.role === Role.ADMIN) {
         throw new AppError(401, "You are not authorized")
     }
 
@@ -73,15 +72,7 @@ const updateUser = async (userId: string, payload: Partial<IUser>, decodedToken:
 const getAllUsers = async (query: Record<string, string>) => {
 
     const queryBuilder = new QueryBuilder(User.find(), query)
-    const usersData = queryBuilder
-        .filter()
-        .search(userSearchableFields)
-        .sort()
-        .fields()
-        .paginate();
-
-    const [data, meta] = await Promise.all([
-        usersData.build(),
+    const [meta] = await Promise.all([
         queryBuilder.getMeta()
     ]);
     const aggregationPipeline = [

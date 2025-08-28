@@ -19,7 +19,8 @@ const createParcel = catchAsync(async (req: Request, res: Response) => {
 
 const getUserParcels = catchAsync(
     async (req: Request, res: Response) => {
-        const parcels = await ParcelService.getUserParcels(req.params.id);
+        const { sender, receiverEmail } = req.query;
+        const parcels = await ParcelService.getUserParcels(sender as string, receiverEmail as string);
         sendResponse(res, {
             statusCode: 200,
             success: true,
